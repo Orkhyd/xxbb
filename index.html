@@ -1,0 +1,1549 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HexHexBankBank | Crowdfund Your Curses</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-purple: #6b21a8;
+        --dark-purple: #1e1024;
+        --accent-green: #22c55e;
+        --toxic-green: #84cc16;
+        --blood-red: #dc2626;
+        --gold: #f59e0b;
+        --bone-white: #faf5ff;
+      }
+
+      body {
+        font-family: "Crimson Text", serif;
+        background: linear-gradient(
+          180deg,
+          #0a0a0f 0%,
+          #1e1024 50%,
+          #0d0d12 100%
+        );
+        color: var(--bone-white);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Animated Background */
+      .bg-animation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .floating-symbol {
+        position: absolute;
+        font-size: 2rem;
+        opacity: 0.1;
+        animation: float 15s infinite ease-in-out;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0.05;
+        }
+        50% {
+          transform: translateY(-100px) rotate(180deg);
+          opacity: 0.15;
+        }
+      }
+
+      /* Navbar */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 1rem 4rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        background: linear-gradient(
+          180deg,
+          rgba(10, 10, 15, 0.98) 0%,
+          rgba(10, 10, 15, 0.9) 80%,
+          transparent 100%
+        );
+        backdrop-filter: blur(10px);
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo img {
+        height: 70px;
+        filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.5));
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: var(--bone-white);
+        text-decoration: none;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #a855f7, #f59e0b);
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-links a:hover {
+        color: #a855f7;
+        text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+      }
+
+      .cta-nav {
+        padding: 0.8rem 2rem;
+        background: linear-gradient(135deg, #6b21a8, #dc2626);
+        border: none;
+        border-radius: 50px;
+        color: white;
+        font-family: "Cinzel", serif;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
+      }
+
+      .cta-nav:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 50px rgba(168, 85, 247, 0.7);
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 2rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-content {
+        max-width: 900px;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        padding: 0.5rem 1.5rem;
+        background: rgba(168, 85, 247, 0.2);
+        border: 1px solid rgba(168, 85, 247, 0.4);
+        border-radius: 50px;
+        font-size: 0.9rem;
+        margin-bottom: 2rem;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 40px rgba(168, 85, 247, 0.6);
+        }
+      }
+
+      .hero h1 {
+        font-family: "Cinzel", serif;
+        font-size: 4.5rem;
+        font-weight: 900;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(
+          135deg,
+          #ffffff 0%,
+          #a855f7 50%,
+          #f59e0b 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: shimmer 3s infinite;
+      }
+
+      @keyframes shimmer {
+        0%,
+        100% {
+          filter: brightness(1);
+        }
+        50% {
+          filter: brightness(1.2);
+        }
+      }
+
+      .hero p {
+        font-size: 1.4rem;
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 2.5rem;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        padding: 1.2rem 3rem;
+        background: linear-gradient(135deg, #6b21a8, #9333ea);
+        border: none;
+        border-radius: 50px;
+        color: white;
+        font-family: "Cinzel", serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        box-shadow: 0 10px 40px rgba(147, 51, 234, 0.4);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-primary::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+
+      .btn-primary:hover::before {
+        left: 100%;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 60px rgba(147, 51, 234, 0.6);
+      }
+
+      .btn-secondary {
+        padding: 1.2rem 3rem;
+        background: transparent;
+        border: 2px solid rgba(168, 85, 247, 0.5);
+        border-radius: 50px;
+        color: white;
+        font-family: "Cinzel", serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.4s ease;
+      }
+
+      .btn-secondary:hover {
+        background: rgba(168, 85, 247, 0.2);
+        border-color: #a855f7;
+        box-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
+      }
+
+      /* Stats Bar */
+      .stats-bar {
+        display: flex;
+        justify-content: center;
+        gap: 4rem;
+        margin-top: 4rem;
+        flex-wrap: wrap;
+      }
+
+      .stat {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-family: "Cinzel", serif;
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: #f59e0b;
+        text-shadow: 0 0 30px rgba(245, 158, 11, 0.5);
+      }
+
+      .stat-label {
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 0.5rem;
+      }
+
+      /* Floating Cauldron */
+      .cauldron-container {
+        position: absolute;
+        bottom: 5%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 4rem;
+        animation: bubble 2s infinite ease-in-out;
+      }
+
+      @keyframes bubble {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(-20px);
+        }
+      }
+
+      /* Featured Targets Section */
+      .targets-section {
+        padding: 8rem 4rem;
+        position: relative;
+        z-index: 1;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(220, 38, 38, 0.08),
+          transparent
+        );
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .section-header h2 {
+        font-family: "Cinzel", serif;
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--bone-white);
+      }
+
+      .section-header p {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.7);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .targets-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .target-card {
+        background: linear-gradient(
+          145deg,
+          rgba(30, 16, 36, 0.8),
+          rgba(10, 10, 15, 0.9)
+        );
+        border: 1px solid rgba(220, 38, 38, 0.3);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        position: relative;
+      }
+
+      .target-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #dc2626, #f59e0b, #dc2626);
+      }
+
+      .target-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        border-color: rgba(220, 38, 38, 0.6);
+        box-shadow: 0 30px 60px rgba(220, 38, 38, 0.3);
+      }
+
+      .target-image {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        filter: grayscale(30%) contrast(1.1);
+        transition: all 0.4s ease;
+      }
+
+      .target-card:hover .target-image {
+        filter: grayscale(0%) contrast(1.2);
+      }
+
+      .target-content {
+        padding: 1.5rem;
+      }
+
+      .target-category {
+        display: inline-block;
+        padding: 0.3rem 1rem;
+        background: rgba(220, 38, 38, 0.2);
+        border: 1px solid rgba(220, 38, 38, 0.4);
+        border-radius: 20px;
+        font-size: 0.8rem;
+        color: #dc2626;
+        margin-bottom: 0.8rem;
+      }
+
+      .target-content h3 {
+        font-family: "Cinzel", serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+        color: #f59e0b;
+      }
+
+      .target-content p {
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.6;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+      }
+
+      .target-stats {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid rgba(168, 85, 247, 0.2);
+        padding-top: 1rem;
+      }
+
+      .target-raised {
+        color: #22c55e;
+        font-family: "Cinzel", serif;
+        font-weight: 700;
+      }
+
+      .target-backers {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.9rem;
+      }
+
+      .hex-btn {
+        padding: 0.6rem 1.2rem;
+        background: linear-gradient(135deg, #dc2626, #f59e0b);
+        border: none;
+        border-radius: 25px;
+        color: white;
+        font-family: "Cinzel", serif;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .hex-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 30px rgba(220, 38, 38, 0.5);
+      }
+
+      /* Curses Section */
+      .curses-section {
+        padding: 8rem 4rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .curses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .curse-card {
+        background: linear-gradient(
+          145deg,
+          rgba(30, 16, 36, 0.8),
+          rgba(10, 10, 15, 0.9)
+        );
+        border: 1px solid rgba(168, 85, 247, 0.2);
+        border-radius: 20px;
+        padding: 2.5rem;
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .curse-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #6b21a8, #dc2626, #f59e0b);
+      }
+
+      .curse-card:hover {
+        transform: translateY(-10px);
+        border-color: rgba(168, 85, 247, 0.5);
+        box-shadow: 0 30px 60px rgba(107, 33, 168, 0.3);
+      }
+
+      .curse-icon {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        display: block;
+      }
+
+      .curse-card h3 {
+        font-family: "Cinzel", serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #f59e0b;
+      }
+
+      .curse-card p {
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+      }
+
+      .curse-price {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .price {
+        font-family: "Cinzel", serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #22c55e;
+      }
+
+      .curse-tag {
+        padding: 0.3rem 0.8rem;
+        background: rgba(220, 38, 38, 0.2);
+        border: 1px solid rgba(220, 38, 38, 0.4);
+        border-radius: 20px;
+        font-size: 0.8rem;
+        color: #dc2626;
+      }
+
+      /* Specialists Section */
+      .specialists-section {
+        padding: 8rem 4rem;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(107, 33, 168, 0.1),
+          transparent
+        );
+        position: relative;
+        z-index: 1;
+      }
+
+      .specialists-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .specialist-card {
+        background: linear-gradient(
+          145deg,
+          rgba(30, 16, 36, 0.6),
+          rgba(10, 10, 15, 0.8)
+        );
+        border: 1px solid rgba(168, 85, 247, 0.15);
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.4s ease;
+      }
+
+      .specialist-card:hover {
+        transform: scale(1.05);
+        border-color: rgba(168, 85, 247, 0.4);
+        box-shadow: 0 0 50px rgba(168, 85, 247, 0.2);
+      }
+
+      .specialist-avatar {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #6b21a8, #dc2626);
+        border-radius: 50%;
+        margin: 0 auto 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        box-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
+      }
+
+      .specialist-card h4 {
+        font-family: "Cinzel", serif;
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: var(--bone-white);
+      }
+
+      .specialist-title {
+        color: #a855f7;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+      }
+
+      .specialist-card p {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      /* Process Section */
+      .process-section {
+        padding: 8rem 4rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .process-steps {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .step {
+        flex: 1;
+        min-width: 250px;
+        text-align: center;
+        padding: 2rem;
+        position: relative;
+      }
+
+      .step-number {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #6b21a8, #9333ea);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Cinzel", serif;
+        font-size: 1.5rem;
+        font-weight: 900;
+        margin: 0 auto 1.5rem;
+        box-shadow: 0 0 30px rgba(147, 51, 234, 0.5);
+      }
+
+      .step h4 {
+        font-family: "Cinzel", serif;
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        color: #f59e0b;
+      }
+
+      .step p {
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.6;
+      }
+
+      /* Testimonials */
+      .testimonials-section {
+        padding: 8rem 4rem;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(220, 38, 38, 0.05),
+          transparent
+        );
+        position: relative;
+        z-index: 1;
+      }
+
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .testimonial {
+        background: linear-gradient(
+          145deg,
+          rgba(30, 16, 36, 0.6),
+          rgba(10, 10, 15, 0.8)
+        );
+        border: 1px solid rgba(168, 85, 247, 0.15);
+        border-radius: 20px;
+        padding: 2rem;
+        position: relative;
+      }
+
+      .testimonial::before {
+        content: '"';
+        position: absolute;
+        top: 1rem;
+        left: 1.5rem;
+        font-size: 4rem;
+        font-family: "Cinzel", serif;
+        color: rgba(168, 85, 247, 0.3);
+        line-height: 1;
+      }
+
+      .testimonial p {
+        font-style: italic;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+        padding-top: 2rem;
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .author-avatar {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #dc2626, #f59e0b);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+      }
+
+      .author-info h5 {
+        font-family: "Cinzel", serif;
+        color: var(--bone-white);
+      }
+
+      .author-info span {
+        font-size: 0.85rem;
+        color: #22c55e;
+      }
+
+      /* CTA Section */
+      .cta-section {
+        padding: 8rem 4rem;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .cta-box {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 4rem;
+        background: linear-gradient(
+          145deg,
+          rgba(107, 33, 168, 0.3),
+          rgba(220, 38, 38, 0.2)
+        );
+        border: 1px solid rgba(168, 85, 247, 0.3);
+        border-radius: 30px;
+        box-shadow: 0 0 100px rgba(168, 85, 247, 0.2);
+      }
+
+      .cta-box h2 {
+        font-family: "Cinzel", serif;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .cta-box p {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 2rem;
+      }
+
+      /* Footer */
+      footer {
+        padding: 4rem;
+        border-top: 1px solid rgba(168, 85, 247, 0.2);
+        position: relative;
+        z-index: 1;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 3rem;
+      }
+
+      .footer-brand .logo-text {
+        font-family: "Cinzel", serif;
+        font-size: 1.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #a855f7, #f59e0b, #dc2626);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+        display: block;
+      }
+
+      .footer-brand p {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      .footer-links h5 {
+        font-family: "Cinzel", serif;
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+        color: #f59e0b;
+      }
+
+      .footer-links ul {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.8rem;
+      }
+
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.6);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: #a855f7;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 3rem;
+        margin-top: 3rem;
+        border-top: 1px solid rgba(168, 85, 247, 0.1);
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      /* Glowing orb decoration */
+      .glow-orb {
+        position: fixed;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        filter: blur(100px);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .orb-1 {
+        top: 10%;
+        left: -10%;
+        background: rgba(147, 51, 234, 0.3);
+        animation: orbit1 20s infinite ease-in-out;
+      }
+
+      .orb-2 {
+        bottom: 20%;
+        right: -10%;
+        background: rgba(220, 38, 38, 0.2);
+        animation: orbit2 25s infinite ease-in-out;
+      }
+
+      @keyframes orbit1 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(100px, 50px);
+        }
+      }
+
+      @keyframes orbit2 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(-80px, -60px);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        nav {
+          padding: 1rem 2rem;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .logo img {
+          height: 35px;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero p {
+          font-size: 1.1rem;
+        }
+
+        .stats-bar {
+          gap: 2rem;
+        }
+
+        .targets-section,
+        .curses-section,
+        .specialists-section,
+        .process-section,
+        .testimonials-section,
+        .cta-section {
+          padding: 4rem 1.5rem;
+        }
+
+        .section-header h2 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+      <span class="floating-symbol" style="top: 10%; left: 5%">🌙</span>
+      <span
+        class="floating-symbol"
+        style="top: 20%; left: 85%; animation-delay: 2s"
+        >⭐</span
+      >
+      <span
+        class="floating-symbol"
+        style="top: 60%; left: 10%; animation-delay: 4s"
+        >🔮</span
+      >
+      <span
+        class="floating-symbol"
+        style="top: 70%; left: 90%; animation-delay: 6s"
+        >✨</span
+      >
+      <span
+        class="floating-symbol"
+        style="top: 40%; left: 50%; animation-delay: 8s"
+        >🦇</span
+      >
+      <span
+        class="floating-symbol"
+        style="top: 80%; left: 30%; animation-delay: 3s"
+        >🕯️</span
+      >
+      <span
+        class="floating-symbol"
+        style="top: 30%; left: 70%; animation-delay: 5s"
+        >🌑</span
+      >
+    </div>
+
+    <!-- Glowing Orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- Navigation -->
+    <nav>
+      <div class="logo">
+        <img src="xxbb-white.png" alt="HexHexBankBank Logo" />
+      </div>
+      <ul class="nav-links">
+        <li><a href="#">Curses</a></li>
+        <li><a href="#">Targets</a></li>
+        <li><a href="#">Specialists</a></li>
+        <li><a href="#">Testimonials</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+      <button class="cta-nav">🔮 Start Hexing</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-badge">🌙 Over 13,000 Curses Successfully Cast</span>
+        <h1>Crowdfund Your Vengeance</h1>
+        <p>
+          Bad ex? Corrupt politician? Terrible driver who cut you off?
+          <br />Join the dark side of crowdfunding. Pool resources with fellow
+          victims to unleash professional-grade hexes, curses, and ancient
+          spells through our network of certified practitioners.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn-primary">⚡ Create a Hex Campaign</button>
+          <button class="btn-secondary">🔮 Browse Active Curses</button>
+        </div>
+        <div class="stats-bar">
+          <div class="stat">
+            <div class="stat-number">$2.4M+</div>
+            <div class="stat-label">Raised for Vengeance</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">13,847</div>
+            <div class="stat-label">Curses Delivered</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">98.7%</div>
+            <div class="stat-label">Customer Satisfaction</div>
+          </div>
+        </div>
+      </div>
+      <div class="cauldron-container">🫧 🧙‍♀️ 🫧</div>
+    </section>
+
+    <!-- Featured Targets Section -->
+    <section class="targets-section">
+      <div class="section-header">
+        <h2>🎯 Trending Hex Campaigns 🎯</h2>
+        <p>
+          Join thousands of backers in these active crowdfunding campaigns. Your
+          contribution funds ingredients, rituals, and animal sacrifices.
+        </p>
+      </div>
+      <div class="targets-grid">
+        <!-- Bad Driver -->
+        <div class="target-card">
+          <img
+            src="2022-06-10.jpg"
+            alt="Road Rage Target"
+            class="target-image"
+          />
+          <div class="target-content">
+            <span class="target-category">🚗 Bad Driver</span>
+            <h3>Bad Drivers</h3>
+            <p>
+              This BMW driver brake-checked 47 people in one week. 892 backers
+              have contributed to ensure every parking spot he finds is too
+              small.
+            </p>
+            <div class="target-stats">
+              <div>
+                <div class="target-raised">$4,230 raised</div>
+                <div class="target-backers">892 hexers</div>
+              </div>
+              <button class="hex-btn">⚡ Join Hex</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scam Caller -->
+        <div class="target-card">
+          <img
+            src="smartcall_kv_mo.jpg"
+            alt="Scam Caller Network"
+            class="target-image"
+          />
+          <div class="target-content">
+            <span class="target-category">📱 Scam Callers</span>
+            <h3>Scam Callers</h3>
+            <p>
+              These relentless scammers have targeted our grandparents. 2,341
+              victims pooled resources for a mass curse on their entire
+              operation.
+            </p>
+            <div class="target-stats">
+              <div>
+                <div class="target-raised">$18,750 raised</div>
+                <div class="target-backers">2,341 hexers</div>
+              </div>
+              <button class="hex-btn">⚡ Join Hex</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Politician -->
+        <div class="target-card">
+          <img
+            src="Trump-Mugshot-Final.jpg"
+            alt="Corrupt Politician"
+            class="target-image"
+          />
+          <div class="target-content">
+            <span class="target-category">🏛️ Scummy Politician</span>
+            <h3>Scummy Politicians</h3>
+            <p>
+              Our most-backed campaign ever. Full moon ritual scheduled. Premium
+              ingredients secured. Ancient grimoires consulted.
+            </p>
+            <div class="target-stats">
+              <div>
+                <div class="target-raised">$847,000 raised</div>
+                <div class="target-backers">127,483 hexers</div>
+              </div>
+              <button class="hex-btn">⚡ Join Hex</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bad Ex -->
+        <div class="target-card">
+          <img
+            src="bad_ex_1770211146248.png"
+            alt="Cheating Ex"
+            class="target-image"
+          />
+          <div class="target-content">
+            <span class="target-category">💔 Toxic Ex</span>
+            <h3>Toxic Exes</h3>
+            <p>
+              Cheated with 3 different people. Left on read for weeks. Still
+              uses your Netflix. 156 of his exes have united for vengeance.
+            </p>
+            <div class="target-stats">
+              <div>
+                <div class="target-raised">$2,890 raised</div>
+                <div class="target-backers">156 hexers</div>
+              </div>
+              <button class="hex-btn">⚡ Join Hex</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bad Neighbor -->
+        <div class="target-card">
+          <img
+            src="bad_neighbor_1770211160454.png"
+            alt="HOA Neighbor"
+            class="target-image"
+          />
+          <div class="target-content">
+            <span class="target-category">🏠 Nightmare Neighbor</span>
+            <h3>Nightmare Neighbors</h3>
+            <p>
+              Reports you for grass being 0.5 inches too tall. Calls cops for
+              parties ending at 9pm. Entire neighborhood has united.
+            </p>
+            <div class="target-stats">
+              <div>
+                <div class="target-raised">$1,450 raised</div>
+                <div class="target-backers">67 hexers</div>
+              </div>
+              <button class="hex-btn">⚡ Join Hex</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Boss -->
+        <div class="target-card">
+          <img
+            src="bad_ex_1770211146248.png"
+            alt="Terrible Boss"
+            class="target-image"
+            style="filter: hue-rotate(180deg) grayscale(30%)"
+          />
+          <div class="target-content">
+            <span class="target-category">💼 Terrible Boss</span>
+            <h3>Terrible Bosses</h3>
+            <p>
+              Denies PTO. Schedules 5pm Friday meetings. Takes credit for your
+              work. 234 current and former employees seek justice.
+            </p>
+            <div class="target-stats">
+              <div>
+                <div class="target-raised">$5,670 raised</div>
+                <div class="target-backers">234 hexers</div>
+              </div>
+              <button class="hex-btn">⚡ Join Hex</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curses Catalog -->
+    <section class="curses-section">
+      <div class="section-header">
+        <h2>🌑 Our Curse Collection 🌑</h2>
+        <p>
+          Premium hexes sourced from practitioners across six continents. Your
+          funding goes toward rare ingredients, animal sacrifices, and proper
+          ritual execution.
+        </p>
+      </div>
+      <div class="curses-grid">
+        <div class="curse-card">
+          <span class="curse-icon">🦎</span>
+          <h3>Minor Inconvenience Hex</h3>
+          <p>
+            Target will experience perpetual minor annoyances: dead phone
+            batteries, missed buses, always picking the slow checkout line.
+          </p>
+          <div class="curse-price">
+            <span class="price">From $49</span>
+            <span class="curse-tag">Bestseller</span>
+          </div>
+        </div>
+        <div class="curse-card">
+          <span class="curse-icon">🐍</span>
+          <h3>Career Sabotage Curse</h3>
+          <p>
+            Subtle professional misfortune. Emails go to spam, presentations
+            glitch, and that promotion goes to someone else.
+          </p>
+          <div class="curse-price">
+            <span class="price">From $199</span>
+            <span class="curse-tag">Popular</span>
+          </div>
+        </div>
+        <div class="curse-card">
+          <span class="curse-icon">🕷️</span>
+          <h3>The Ex-Partner Special</h3>
+          <p>
+            Our signature curse package. Includes romantic misfortune, social
+            media algorithm manipulation, and perpetual WiFi issues.
+          </p>
+          <div class="curse-price">
+            <span class="price">From $349</span>
+            <span class="curse-tag">Romantic</span>
+          </div>
+        </div>
+        <div class="curse-card">
+          <span class="curse-icon">🦇</span>
+          <h3>Political Downfall Ritual</h3>
+          <p>
+            For the corrupt and unjust. Ancient rites to bring scandals to light
+            and ensure electoral defeat. Requires group funding.
+          </p>
+          <div class="curse-price">
+            <span class="price">From $2,499</span>
+            <span class="curse-tag">Premium</span>
+          </div>
+        </div>
+        <div class="curse-card">
+          <span class="curse-icon">🐸</span>
+          <h3>Bad Driver's Karma</h3>
+          <p>
+            Every parking spot taken. Every light turns red. Speed cameras
+            appear everywhere. Insurance premiums rise mysteriously.
+          </p>
+          <div class="curse-price">
+            <span class="price">From $89</span>
+            <span class="curse-tag">Road Rage</span>
+          </div>
+        </div>
+        <div class="curse-card">
+          <span class="curse-icon">🦉</span>
+          <h3>Full Moon Vengeance</h3>
+          <p>
+            Our most powerful offering. Custom ritual under lunar alignment.
+            Includes rare ingredients and animal sacrifice component.
+          </p>
+          <div class="curse-price">
+            <span class="price">From $4,999</span>
+            <span class="curse-tag">Ultimate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specialists Section -->
+    <section class="specialists-section">
+      <div class="section-header">
+        <h2>🔮 Our Certified Practitioners 🔮</h2>
+        <p>
+          A global network of experienced witches, warlocks, and curse
+          specialists ready to channel your collective vengeance.
+        </p>
+      </div>
+      <div class="specialists-grid">
+        <div class="specialist-card">
+          <div class="specialist-avatar">🧙‍♀️</div>
+          <h4>Morgana Blackwood</h4>
+          <p class="specialist-title">High Priestess of Vengeance</p>
+          <p>
+            30+ years of curse crafting. Specializes in corporate hexes and
+            political downfalls. 847 successful rituals.
+          </p>
+        </div>
+        <div class="specialist-card">
+          <div class="specialist-avatar">🧛</div>
+          <h4>Dimitri Shadowmere</h4>
+          <p class="specialist-title">Master of Dark Arts</p>
+          <p>
+            Romanian bloodline. Expert in love curses and ex-partner
+            specialties. Fluent in 7 dead languages.
+          </p>
+        </div>
+        <div class="specialist-card">
+          <div class="specialist-avatar">🧙</div>
+          <h4>Yuki Moonwhisper</h4>
+          <p class="specialist-title">Eastern Curse Specialist</p>
+          <p>
+            Combines Western hexcraft with ancient Eastern techniques. Creator
+            of the "Bad Driver's Karma" package.
+          </p>
+        </div>
+        <div class="specialist-card">
+          <div class="specialist-avatar">🦹‍♀️</div>
+          <h4>Esmeralda Vex</h4>
+          <p class="specialist-title">Ingredient Acquisition Lead</p>
+          <p>
+            Sources rare materials globally. Ethical animal sacrifice
+            coordinator. Black market connections worldwide.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="process-section">
+      <div class="section-header">
+        <h2>🌙 How It Works 🌙</h2>
+        <p>From grudge to hex in four simple steps</p>
+      </div>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h4>Create Campaign</h4>
+          <p>
+            Tell us who wronged you and choose your curse. Upload evidence of
+            their transgressions.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h4>Crowdfund</h4>
+          <p>
+            Share your campaign. Others who've been wronged by the same person
+            contribute funds.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h4>Acquire Ingredients</h4>
+          <p>
+            We source rare materials, prepare animal sacrifices, and gather
+            moonlit herbs for the ritual.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h4>Cast & Verify</h4>
+          <p>
+            Our practitioners perform the ritual. You receive video proof and a
+            curse certificate.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+      <div class="section-header">
+        <h2>✨ Success Stories ✨</h2>
+        <p>Real vengeance, real results</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <p>
+            My ex's new relationship lasted exactly 3 weeks after the curse was
+            cast. Worth every penny. The WiFi issues really seemed to push her
+            over the edge.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👤</div>
+            <div class="author-info">
+              <h5>Anonymous Karen-Survivor</h5>
+              <span>✓ Verified Hex Recipient</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <p>
+            Pooled resources with 847 other citizens to hex our corrupt mayor.
+            He's now under federal investigation. Coincidence? Our practitioners
+            say no.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">🏛️</div>
+            <div class="author-info">
+              <h5>Concerned Citizens Coalition</h5>
+              <span>✓ Political Downfall Package</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <p>
+            That BMW driver who cut me off? Three speeding tickets and a towed
+            car in one month. The Bad Driver's Karma package delivers.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">🚗</div>
+            <div class="author-info">
+              <h5>Road Rage Randy</h5>
+              <span>✓ Repeat Customer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="cta-box">
+        <h2>🔥 Ready to Unleash Your Vengeance? 🔥</h2>
+        <p>
+          Join thousands of satisfied customers who've channeled their
+          grievances into professional-grade curses. First hex is 20% off with
+          code FIRSTBLOOD.
+        </p>
+        <button class="btn-primary">⚡ Start Your Hex Campaign Now</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="logo-text">✧ HexHexBankBank ✧</span>
+          <p>
+            The world's first crowdfunding platform for professional hexes and
+            curses. Vengeance, democratized.
+          </p>
+        </div>
+        <div class="footer-links">
+          <h5>Curses</h5>
+          <ul>
+            <li><a href="#">Browse All</a></li>
+            <li><a href="#">Ex-Partner Specials</a></li>
+            <li><a href="#">Political Packages</a></li>
+            <li><a href="#">Custom Rituals</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Practitioners</a></li>
+            <li><a href="#">Ingredient Sourcing</a></li>
+            <li><a href="#">Ethics Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Support</h5>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Curse Refunds</a></li>
+            <li><a href="#">Hex Strength Guide</a></li>
+            <li><a href="#">Contact a Witch</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          © 2026 HexHexBankBank. All rights reserved. | Curses subject to
+          availability. Animal sacrifices conducted ethically. Results may vary
+          based on karmic balance. Not responsible for supernatural backlash.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Add more floating symbols dynamically
+      const symbols = [
+        "🌙",
+        "⭐",
+        "🔮",
+        "✨",
+        "🦇",
+        "🕯️",
+        "🌑",
+        "🐍",
+        "🕷️",
+        "🦉",
+        "☠️",
+        "🗡️",
+      ];
+      const bgAnimation = document.querySelector(".bg-animation");
+
+      for (let i = 0; i < 15; i++) {
+        const span = document.createElement("span");
+        span.className = "floating-symbol";
+        span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        span.style.top = Math.random() * 100 + "%";
+        span.style.left = Math.random() * 100 + "%";
+        span.style.animationDelay = Math.random() * 10 + "s";
+        span.style.animationDuration = 10 + Math.random() * 10 + "s";
+        bgAnimation.appendChild(span);
+      }
+
+      // Parallax effect on scroll
+      window.addEventListener("scroll", () => {
+        const scrolled = window.pageYOffset;
+        const orbs = document.querySelectorAll(".glow-orb");
+        orbs.forEach((orb, index) => {
+          const speed = index === 0 ? 0.3 : 0.2;
+          orb.style.transform = `translateY(${scrolled * speed}px)`;
+        });
+      });
+
+      // Button hover sound effect (visual feedback)
+      document.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("mouseenter", () => {
+          btn.style.filter = "brightness(1.2)";
+        });
+        btn.addEventListener("mouseleave", () => {
+          btn.style.filter = "brightness(1)";
+        });
+      });
+    </script>
+  </body>
+</html>
