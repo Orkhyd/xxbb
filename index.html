@@ -36,6 +36,31 @@
         color: var(--bone-white);
         min-height: 100vh;
         overflow-x: hidden;
+        cursor:
+          url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 100 100"><text y="75" font-size="70">🧹</text></svg>')
+            24 24,
+          auto;
+      }
+
+      /* Cursor particle trail */
+      .cursor-particle {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        font-size: 1.2rem;
+        animation: particleFade 1.5s ease-out forwards;
+        user-select: none;
+      }
+
+      @keyframes particleFade {
+        0% {
+          opacity: 1;
+          transform: scale(1) rotate(0deg) translateY(0);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(0.3) rotate(180deg) translateY(30px);
+        }
       }
 
       /* Animated Background */
@@ -148,6 +173,353 @@
       .cta-nav:hover {
         transform: scale(1.05);
         box-shadow: 0 0 50px rgba(168, 85, 247, 0.7);
+      }
+
+      /* Cart Button */
+      .cart-btn {
+        position: relative;
+        padding: 0.8rem 1.2rem;
+        background: linear-gradient(135deg, #6b21a8, #dc2626);
+        border: none;
+        border-radius: 50px;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
+      }
+
+      .cart-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 50px rgba(168, 85, 247, 0.7);
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: #22c55e;
+        color: white;
+        font-size: 0.75rem;
+        font-weight: 700;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Cinzel", serif;
+        box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+      }
+
+      /* Cart Sidebar */
+      .cart-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1999;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .cart-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .cart-sidebar {
+        position: fixed;
+        top: 0;
+        right: -400px;
+        width: 400px;
+        max-width: 90vw;
+        height: 100%;
+        background: linear-gradient(180deg, #1e1024 0%, #0a0a0f 100%);
+        border-left: 1px solid rgba(168, 85, 247, 0.3);
+        z-index: 2000;
+        transition: right 0.4s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .cart-sidebar.active {
+        right: 0;
+      }
+
+      .cart-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .cart-header h3 {
+        font-family: "Cinzel", serif;
+        font-size: 1.5rem;
+        color: #f59e0b;
+      }
+
+      .cart-close {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+      }
+
+      .cart-close:hover {
+        transform: rotate(90deg);
+      }
+
+      .cart-items {
+        flex: 1;
+        padding: 1.5rem;
+        overflow-y: auto;
+      }
+
+      .cart-item {
+        background: linear-gradient(
+          145deg,
+          rgba(107, 33, 168, 0.2),
+          rgba(30, 16, 36, 0.6)
+        );
+        border: 1px solid rgba(168, 85, 247, 0.2);
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .cart-item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 0.8rem;
+      }
+
+      .cart-item h4 {
+        font-family: "Cinzel", serif;
+        font-size: 1.1rem;
+        color: #f59e0b;
+        margin-bottom: 0.3rem;
+      }
+
+      .cart-item-price {
+        font-family: "Cinzel", serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #22c55e;
+      }
+
+      .cart-item p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      .cart-item-remove {
+        background: rgba(220, 38, 38, 0.2);
+        border: 1px solid rgba(220, 38, 38, 0.4);
+        color: #dc2626;
+        padding: 0.3rem 0.6rem;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.8rem;
+        transition: all 0.3s ease;
+      }
+
+      .cart-item-remove:hover {
+        background: rgba(220, 38, 38, 0.4);
+      }
+
+      .cart-footer {
+        padding: 1.5rem;
+        border-top: 1px solid rgba(168, 85, 247, 0.2);
+      }
+
+      .cart-total {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        font-family: "Cinzel", serif;
+        font-size: 1.3rem;
+      }
+
+      .cart-total span:last-child {
+        color: #22c55e;
+        font-weight: 700;
+      }
+
+      .checkout-btn {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, #6b21a8, #9333ea);
+        border: none;
+        border-radius: 50px;
+        color: white;
+        font-family: "Cinzel", serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 30px rgba(147, 51, 234, 0.4);
+      }
+
+      .checkout-btn:hover {
+        transform: scale(1.02);
+        box-shadow: 0 0 50px rgba(147, 51, 234, 0.6);
+      }
+
+      .cart-empty {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .cart-empty-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+      }
+
+      /* Add to Cart Button for Curse Cards */
+      .add-to-cart-btn {
+        margin-top: 1rem;
+        width: 100%;
+        padding: 0.8rem;
+        background: linear-gradient(135deg, #6b21a8, #9333ea);
+        border: none;
+        border-radius: 25px;
+        color: white;
+        font-family: "Cinzel", serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(147, 51, 234, 0.3);
+      }
+
+      .add-to-cart-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(147, 51, 234, 0.5);
+      }
+
+      .add-to-cart-btn.added {
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        box-shadow: 0 5px 20px rgba(34, 197, 94, 0.3);
+      }
+
+      /* Sale Badge for Premium Curses */
+      .sale-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.8rem;
+        padding: 0.4rem 0.8rem;
+        background: linear-gradient(
+          135deg,
+          rgba(220, 38, 38, 0.2),
+          rgba(245, 158, 11, 0.2)
+        );
+        border: 1px solid rgba(245, 158, 11, 0.4);
+        border-radius: 20px;
+        font-family: "Cinzel", serif;
+        font-size: 0.85rem;
+      }
+
+      .sale-old-price {
+        color: rgba(255, 255, 255, 0.5);
+        text-decoration: line-through;
+        font-size: 0.9rem;
+      }
+
+      .sale-new-price {
+        color: #f59e0b;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+        animation: shimmer 2s ease-in-out infinite;
+      }
+
+      @keyframes shimmer {
+        0%,
+        100% {
+          text-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+        }
+        50% {
+          text-shadow:
+            0 0 20px rgba(245, 158, 11, 0.9),
+            0 0 30px rgba(245, 158, 11, 0.6);
+        }
+      }
+
+      .sale-label {
+        background: linear-gradient(135deg, #dc2626, #f59e0b);
+        color: white;
+        padding: 0.2rem 0.5rem;
+        border-radius: 10px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* Flying Cart Animation */
+      .fly-to-cart {
+        position: fixed;
+        z-index: 9999;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #a855f7, #f59e0b);
+        box-shadow:
+          0 0 20px rgba(168, 85, 247, 0.8),
+          0 0 40px rgba(245, 158, 11, 0.5);
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        animation: flyToCart 0.8s ease-in-out forwards;
+      }
+
+      @keyframes flyToCart {
+        0% {
+          transform: scale(1) rotate(0deg);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.5) rotate(180deg);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(0.3) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .cart-btn.bounce {
+        animation: cartBounce 0.5s ease;
+      }
+
+      @keyframes cartBounce {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        25% {
+          transform: scale(1.3);
+        }
+        50% {
+          transform: scale(0.9);
+        }
+        75% {
+          transform: scale(1.1);
+        }
       }
 
       /* Hero Section */
@@ -509,9 +881,13 @@
         border: 1px solid rgba(168, 85, 247, 0.2);
         border-radius: 20px;
         padding: 2.5rem;
-        transition: all 0.4s ease;
+        transition:
+          all 0.4s ease,
+          transform 0.1s ease;
         position: relative;
         overflow: hidden;
+        transform-style: preserve-3d;
+        perspective: 1000px;
       }
 
       .curse-card::before {
@@ -1013,8 +1389,34 @@
         <li><a href="#">Testimonials</a></li>
         <li><a href="#">FAQ</a></li>
       </ul>
-      <button class="cta-nav">🔮 Start Hexing</button>
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
     </nav>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h3>🛒 Your Cart</h3>
+        <button class="cart-close" onclick="toggleCart()">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <!-- Cart items will be dynamically inserted here -->
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total:</span>
+          <span id="cartTotal">$0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">
+          ⚡ Proceed to Ritual
+        </button>
+      </div>
+    </div>
 
     <!-- Hero Section -->
     <section class="hero">
@@ -1068,7 +1470,7 @@
           />
           <div class="target-content">
             <span class="target-category">🚗 Bad Driver</span>
-            <h3>Bad Drivers</h3>
+            <h3>"Cut Me Off on the Highway" Kyle</h3>
             <p>
               This BMW driver brake-checked 47 people in one week. 892 backers
               have contributed to ensure every parking spot he finds is too
@@ -1093,7 +1495,7 @@
           />
           <div class="target-content">
             <span class="target-category">📱 Scam Callers</span>
-            <h3>Scam Callers</h3>
+            <h3>"Extended Warranty" Call Center</h3>
             <p>
               These relentless scammers have targeted our grandparents. 2,341
               victims pooled resources for a mass curse on their entire
@@ -1118,7 +1520,7 @@
           />
           <div class="target-content">
             <span class="target-category">🏛️ Scummy Politician</span>
-            <h3>Scummy Politicians</h3>
+            <h3>Orange Man Really Bad</h3>
             <p>
               Our most-backed campaign ever. Full moon ritual scheduled. Premium
               ingredients secured. Ancient grimoires consulted.
@@ -1142,7 +1544,7 @@
           />
           <div class="target-content">
             <span class="target-category">💔 Toxic Ex</span>
-            <h3>Toxic Exes</h3>
+            <h3>"It's Not What It Looks Like" Bradley</h3>
             <p>
               Cheated with 3 different people. Left on read for weeks. Still
               uses your Netflix. 156 of his exes have united for vengeance.
@@ -1166,7 +1568,7 @@
           />
           <div class="target-content">
             <span class="target-category">🏠 Nightmare Neighbor</span>
-            <h3>Nightmare Neighbors</h3>
+            <h3>HOA Harold from Maple Street</h3>
             <p>
               Reports you for grass being 0.5 inches too tall. Calls cops for
               parties ending at 9pm. Entire neighborhood has united.
@@ -1191,7 +1593,7 @@
           />
           <div class="target-content">
             <span class="target-category">💼 Terrible Boss</span>
-            <h3>Terrible Bosses</h3>
+            <h3>"We're a Family Here" Manager</h3>
             <p>
               Denies PTO. Schedules 5pm Friday meetings. Takes credit for your
               work. 234 current and former employees seek justice.
@@ -1230,6 +1632,12 @@
             <span class="price">From $49</span>
             <span class="curse-tag">Bestseller</span>
           </div>
+          <button
+            class="add-to-cart-btn"
+            onclick="addToCart('Minor Inconvenience Hex', 49, 20)"
+          >
+            🛒 Add to Cart
+          </button>
         </div>
         <div class="curse-card">
           <span class="curse-icon">🐍</span>
@@ -1242,6 +1650,12 @@
             <span class="price">From $199</span>
             <span class="curse-tag">Popular</span>
           </div>
+          <button
+            class="add-to-cart-btn"
+            onclick="addToCart('Career Sabotage Curse', 199, 20)"
+          >
+            🛒 Add to Cart
+          </button>
         </div>
         <div class="curse-card">
           <span class="curse-icon">🕷️</span>
@@ -1254,6 +1668,12 @@
             <span class="price">From $349</span>
             <span class="curse-tag">Romantic</span>
           </div>
+          <button
+            class="add-to-cart-btn"
+            onclick="addToCart('The Ex-Partner Special', 349, 20)"
+          >
+            🛒 Add to Cart
+          </button>
         </div>
         <div class="curse-card">
           <span class="curse-icon">🦇</span>
@@ -1266,6 +1686,19 @@
             <span class="price">From $2,499</span>
             <span class="curse-tag">Premium</span>
           </div>
+          <div class="sale-badge">
+            <span class="sale-label">🔥 Sale</span>
+            <span class="sale-old-price">20%</span>
+            <span>→</span>
+            <span class="sale-new-price">10%</span>
+            <span>deposit!</span>
+          </div>
+          <button
+            class="add-to-cart-btn"
+            onclick="addToCart('Political Downfall Ritual', 2499, 10)"
+          >
+            🛒 Add to Cart
+          </button>
         </div>
         <div class="curse-card">
           <span class="curse-icon">🐸</span>
@@ -1278,6 +1711,12 @@
             <span class="price">From $89</span>
             <span class="curse-tag">Road Rage</span>
           </div>
+          <button
+            class="add-to-cart-btn"
+            onclick="addToCart('Bad Drivers Karma', 89, 20)"
+          >
+            🛒 Add to Cart
+          </button>
         </div>
         <div class="curse-card">
           <span class="curse-icon">🦉</span>
@@ -1290,6 +1729,19 @@
             <span class="price">From $4,999</span>
             <span class="curse-tag">Ultimate</span>
           </div>
+          <div class="sale-badge">
+            <span class="sale-label">🔥 Sale</span>
+            <span class="sale-old-price">20%</span>
+            <span>→</span>
+            <span class="sale-new-price">10%</span>
+            <span>deposit!</span>
+          </div>
+          <button
+            class="add-to-cart-btn"
+            onclick="addToCart('Full Moon Vengeance', 4999, 10)"
+          >
+            🛒 Add to Cart
+          </button>
         </div>
       </div>
     </section>
@@ -1497,6 +1949,173 @@
     </footer>
 
     <script>
+      // Cart functionality
+      let cart = [];
+
+      function toggleCart() {
+        const sidebar = document.getElementById("cartSidebar");
+        const overlay = document.getElementById("cartOverlay");
+        sidebar.classList.toggle("active");
+        overlay.classList.toggle("active");
+        renderCart();
+      }
+
+      function addToCart(name, fullPrice, depositPercent) {
+        // Check if already in cart
+        const existing = cart.find((item) => item.name === name);
+        if (existing) {
+          alert("This curse is already in your cart!");
+          return;
+        }
+
+        const depositAmount = fullPrice * (depositPercent / 100);
+        const button = event.target;
+
+        // Create flying element
+        flyToCart(button);
+
+        // Add to cart after animation delay
+        setTimeout(() => {
+          cart.push({
+            id: "curse-" + Date.now(),
+            name: name,
+            price: depositAmount,
+            fullPrice: fullPrice,
+            depositPercent: depositPercent,
+            description: `${depositPercent}% deposit (Full ritual: $${fullPrice.toLocaleString()})`,
+            removable: true,
+          });
+
+          updateCartCount();
+
+          // Bounce the cart button
+          const cartBtn = document.querySelector(".cart-btn");
+          cartBtn.classList.add("bounce");
+          setTimeout(() => cartBtn.classList.remove("bounce"), 500);
+        }, 700);
+
+        // Show visual feedback on button
+        button.textContent = "✓ Added!";
+        button.classList.add("added");
+        setTimeout(() => {
+          button.textContent = "🛒 Add to Cart";
+          button.classList.remove("added");
+        }, 1500);
+      }
+
+      function flyToCart(buttonElement) {
+        // Get button position
+        const buttonRect = buttonElement.getBoundingClientRect();
+        const cartBtn = document.querySelector(".cart-btn");
+        const cartRect = cartBtn.getBoundingClientRect();
+
+        // Create flying element
+        const flyingEl = document.createElement("div");
+        flyingEl.className = "fly-to-cart";
+        flyingEl.textContent = "✨";
+        flyingEl.style.left =
+          buttonRect.left + buttonRect.width / 2 - 15 + "px";
+        flyingEl.style.top = buttonRect.top + buttonRect.height / 2 - 15 + "px";
+
+        document.body.appendChild(flyingEl);
+
+        // Animate to cart
+        const deltaX =
+          cartRect.left +
+          cartRect.width / 2 -
+          buttonRect.left -
+          buttonRect.width / 2;
+        const deltaY =
+          cartRect.top +
+          cartRect.height / 2 -
+          buttonRect.top -
+          buttonRect.height / 2;
+
+        flyingEl.animate(
+          [
+            {
+              transform: "scale(1) rotate(0deg) translate(0, 0)",
+              opacity: 1,
+            },
+            {
+              transform: `scale(1.5) rotate(180deg) translate(${deltaX * 0.5}px, ${deltaY * 0.3}px)`,
+              opacity: 1,
+            },
+            {
+              transform: `scale(0.3) rotate(360deg) translate(${deltaX}px, ${deltaY}px)`,
+              opacity: 0,
+            },
+          ],
+          {
+            duration: 700,
+            easing: "ease-in-out",
+          },
+        );
+
+        // Remove element after animation
+        setTimeout(() => flyingEl.remove(), 700);
+      }
+
+      function removeFromCart(id) {
+        cart = cart.filter((item) => item.id !== id || !item.removable);
+        renderCart();
+        updateCartCount();
+      }
+
+      function updateCartCount() {
+        const count = cart.length;
+        document.getElementById("cartCount").textContent = count;
+      }
+
+      function renderCart() {
+        const cartItemsContainer = document.getElementById("cartItems");
+        const cartTotalElement = document.getElementById("cartTotal");
+
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = `
+            <div class="cart-empty">
+              <div class="cart-empty-icon">🔮</div>
+              <p>Your cauldron is empty</p>
+            </div>
+          `;
+          cartTotalElement.textContent = "$0";
+          return;
+        }
+
+        let html = "";
+        let total = 0;
+
+        cart.forEach((item) => {
+          total += item.price;
+          html += `
+            <div class="cart-item">
+              <div class="cart-item-header">
+                <div>
+                  <h4>${item.name}</h4>
+                  <div class="cart-item-price">$${item.price.toLocaleString()}</div>
+                </div>
+                ${item.removable ? `<button class="cart-item-remove" onclick="removeFromCart('${item.id}')">✕</button>` : ""}
+              </div>
+              <p>${item.description}</p>
+            </div>
+          `;
+        });
+
+        cartItemsContainer.innerHTML = html;
+        cartTotalElement.textContent = "$" + total.toLocaleString();
+      }
+
+      function checkout() {
+        alert(
+          "🔮 Redirecting to the Dark Payment Portal...\n\nTotal: $" +
+            cart.reduce((sum, item) => sum + item.price, 0).toLocaleString() +
+            "\n\nYour ritual will begin upon payment confirmation.",
+        );
+      }
+
+      // Initialize cart count on page load
+      updateCartCount();
+
       // Add more floating symbols dynamically
       const symbols = [
         "🌙",
@@ -1542,6 +2161,87 @@
         });
         btn.addEventListener("mouseleave", () => {
           btn.style.filter = "brightness(1)";
+        });
+      });
+
+      // Cursor particle trail
+      const cursorParticles = [
+        "💀",
+        "🫕",
+        "🌙",
+        "✨",
+        "🕷️",
+        "🦇",
+        "🔮",
+        "☠️",
+        "🕯️",
+        "🐍",
+      ];
+      let particleCount = 0;
+      const maxParticles = 20;
+      let lastParticleTime = 0;
+      const particleDelay = 50; // ms between particles
+
+      document.addEventListener("mousemove", (e) => {
+        const now = Date.now();
+        if (now - lastParticleTime < particleDelay) return;
+        lastParticleTime = now;
+
+        // Create particle
+        const particle = document.createElement("div");
+        particle.className = "cursor-particle";
+        particle.textContent =
+          cursorParticles[Math.floor(Math.random() * cursorParticles.length)];
+        particle.style.left = e.clientX + Math.random() * 20 - 10 + "px";
+        particle.style.top = e.clientY + Math.random() * 20 - 10 + "px";
+
+        document.body.appendChild(particle);
+
+        // Remove after animation
+        setTimeout(() => particle.remove(), 1500);
+      });
+
+      // 3D Parallax tilt effect on curse cards
+      document.querySelectorAll(".curse-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+
+          const rotateX = (y - centerY) / 10;
+          const rotateY = (centerX - x) / 10;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px) scale(1.02)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform =
+            "perspective(1000px) rotateX(0) rotateY(0) translateY(0) scale(1)";
+        });
+      });
+
+      // Also add to target cards
+      document.querySelectorAll(".target-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+
+          const rotateX = (y - centerY) / 15;
+          const rotateY = (centerX - x) / 15;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform =
+            "perspective(1000px) rotateX(0) rotateY(0) scale(1)";
         });
       });
     </script>
